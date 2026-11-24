@@ -25,10 +25,10 @@ Get a TCP port in a specific IP and port range:
 
 ```ts
 const port = await pickPort({
-	type: 'tcp',
-	ip: '192.168.10.111',
-	minPort: 8000,
-	maxPort: 9000,
+  type: 'tcp',
+  ip: '192.168.10.111',
+  minPort: 8000,
+  maxPort: 9000,
 });
 ```
 
