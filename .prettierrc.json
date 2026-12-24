@@ -5,7 +5,7 @@
 	"bracketSpacing": true,
 	"semi": true,
 	"singleQuote": true,
-	"trailingComma": "all",
+	"trailingComma": "es5",
 	"endOfLine": "auto",
 	"overrides": [
 		{

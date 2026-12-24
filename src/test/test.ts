@@ -1,7 +1,7 @@
 import * as os from 'node:os';
 import * as net from 'node:net';
-import { pickPort, Type } from '../';
-import { Logger } from '../Logger';
+import { pickPort, type Type } from '../index.js';
+import { Logger } from '../Logger.js';
 
 const logger = new Logger('tests');
 const allTypes: Type[] = ['tcp', 'udp'];
@@ -39,7 +39,7 @@ beforeAll(async () => {
 test('pick port in default IP 0.0.0.0 succeeds', async () => {
 	for (const type of allTypes) {
 		await expect(pickPort({ type, reserveTimeout: 0 })).resolves.toEqual(
-			expect.any(Number),
+			expect.any(Number)
 		);
 	}
 }, 2000);
@@ -48,7 +48,7 @@ test('pick port in bindable IPs succeeds', async () => {
 	for (const type of allTypes) {
 		for (const ip of ctx.bindableIps) {
 			await expect(pickPort({ type, ip, reserveTimeout: 0 })).resolves.toEqual(
-				expect.any(Number),
+				expect.any(Number)
 			);
 		}
 	}
@@ -90,21 +90,21 @@ test('pick port with minPort and maxPort IPs succeeds', async () => {
 		// No more ports available during reserve time second so this should
 		// reject.
 		await expect(
-			pickPort({ type, ip, minPort, maxPort, reserveTimeout }),
+			pickPort({ type, ip, minPort, maxPort, reserveTimeout })
 		).rejects.toThrow();
 
 		// However it should work if a separate range is given.
 		await expect(
-			pickPort({ type, ip, minPort: 3001, maxPort: 3002, reserveTimeout }),
+			pickPort({ type, ip, minPort: 3001, maxPort: 3002, reserveTimeout })
 		).resolves.toEqual(expect.any(Number));
 
 		// After reserve time, ports should be available again.
 		await new Promise<void>(resolve =>
-			setTimeout(resolve, reserveTimeout * 1000),
+			setTimeout(resolve, reserveTimeout * 1000)
 		);
 
 		await expect(
-			pickPort({ type, ip, minPort, maxPort, reserveTimeout }),
+			pickPort({ type, ip, minPort, maxPort, reserveTimeout })
 		).resolves.toEqual(expect.any(Number));
 	}
 }, 4000);
@@ -139,7 +139,7 @@ test('pick N ports at the same time succeeds', async () => {
 					maxPort,
 					reserveTimeout,
 				}),
-			]),
+			])
 		).resolves.toEqual(expect.arrayContaining([3001, 3002, 3003]));
 	}
 }, 2000);
@@ -157,14 +157,14 @@ async function isBindableIp(ip: string): Promise<boolean> {
 			server.on('error', reject);
 
 			server.listen({ host: ip, port: 0, exclusive: true }, () =>
-				server.close(() => resolve()),
+				server.close(() => resolve())
 			);
 		});
 
 		return true;
 	} catch (error) {
 		logger.debug(
-			`isBindableIp() | discarding not bindable IP '${ip}': ${error}`,
+			`isBindableIp() | discarding not bindable IP '${ip}': ${error}`
 		);
 
 		return false;

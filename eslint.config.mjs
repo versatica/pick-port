@@ -149,19 +149,12 @@ const config = tsEslint.config(
 				2,
 				{ allowExpressions: true },
 			],
-			// Sorry, we need many `any` usage.
-			'@typescript-eslint/no-explicit-any': 0,
-			'@typescript-eslint/no-unsafe-member-access': 0,
-			'@typescript-eslint/no-unsafe-assignment': 0,
-			'@typescript-eslint/no-unsafe-call': 0,
-			'@typescript-eslint/no-unsafe-return': 0,
-			'@typescript-eslint/no-unsafe-argument': 0,
-			'@typescript-eslint/consistent-indexed-object-style': 0,
-			'@typescript-eslint/no-empty-function': 0,
+			'@typescript-eslint/no-inferrable-types': 0,
+			'@typescript-eslint/restrict-template-expressions': 0,
 			'@typescript-eslint/prefer-nullish-coalescing': 0,
 			'@typescript-eslint/require-await': 0,
-			'@typescript-eslint/restrict-template-expressions': 0,
-			'@typescript-eslint/unbound-method': 0,
+			'@typescript-eslint/no-empty-function': 0,
+			'@typescript-eslint/no-unsafe-call': 0,
 		},
 	},
 	{
@@ -174,7 +167,7 @@ const config = tsEslint.config(
 			'jest/prefer-expect-assertions': 0,
 			'@typescript-eslint/no-unnecessary-type-assertion': 0,
 		},
-	},
+	}
 );
 
 export default config;
