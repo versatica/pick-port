@@ -9,7 +9,10 @@ export async function reserve(
 
 	await new Promise<void>((resolve, reject) => {
 		server.unref();
-		server.on('error', reject);
+		server.on('error', error => {
+			// NOTE: Node.js doesn't close the UDP socket if bind() fails.
+			server.close(() => reject(error));
+		});
 
 		server.bind({ address: ip, port, exclusive: true }, () => {
 			server.close(() => resolve());

@@ -105,7 +105,8 @@ export async function pickPort({
 			lastReservedPort = port;
 
 			// Unreserve the reserved port after given timeout.
-			setTimeout(() => unreserve(hash), reserveTimeout * 1000);
+			// NOTE: Don't keep the process alive because of this timer.
+			setTimeout(() => unreserve(hash), reserveTimeout * 1000).unref();
 
 			return port;
 		} catch (error) {
