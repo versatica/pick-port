@@ -1,8 +1,8 @@
 import * as net from 'node:net';
 import * as crypto from 'node:crypto';
-import { Logger } from './Logger';
-import { reserve as reserveTcp } from './tcp';
-import { reserve as reserveUdp } from './udp';
+import { Logger } from './Logger.js';
+import { reserve as reserveTcp } from './tcp.js';
+import { reserve as reserveUdp } from './udp.js';
 
 const logger = new Logger();
 
@@ -29,7 +29,7 @@ export async function pickPort({
 	reserveTimeout?: number;
 }): Promise<number> {
 	logger.debug(
-		`pickPort() [type:${type}, ip:${ip}, minPort:${minPort}, maxPort:${maxPort}, reserveTimeout:${reserveTimeout}]`,
+		`pickPort() [type:${type}, ip:${ip}, minPort:${minPort}, maxPort:${maxPort}, reserveTimeout:${reserveTimeout}]`
 	);
 
 	// Sanity checks.
@@ -99,7 +99,7 @@ export async function pickPort({
 			}
 
 			logger.debug(
-				`pickPort() | got available port [type:${type}, ip:${ip}, port:${port}]`,
+				`pickPort() | got available port [type:${type}, ip:${ip}, port:${port}]`
 			);
 
 			lastReservedPort = port;
@@ -114,13 +114,13 @@ export async function pickPort({
 
 			if ((error as NodeJS.ErrnoException).code === 'EADDRINUSE') {
 				logger.debug(
-					`pickPort() | port in use [type:${type}, ip:${ip}, port:${port}]`,
+					`pickPort() | port in use [type:${type}, ip:${ip}, port:${port}]`
 				);
 
 				continue;
 			} else {
 				logger.warn(
-					`pickPort() | unexpected error trying to bind a port [type:${type}, ip:${ip}, port:${port}]: ${error}`,
+					`pickPort() | unexpected error trying to bind a port [type:${type}, ip:${ip}, port:${port}]: ${error}`
 				);
 
 				throw error;
@@ -129,7 +129,7 @@ export async function pickPort({
 	}
 
 	logger.warn(
-		`pickPort() | no available port in the given port range [type:${type}, ip:${ip}]`,
+		`pickPort() | no available port in the given port range [type:${type}, ip:${ip}]`
 	);
 
 	throw new Error('no available port in the given port range');
